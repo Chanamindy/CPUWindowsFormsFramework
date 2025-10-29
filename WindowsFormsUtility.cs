@@ -16,11 +16,11 @@ namespace CPUWindowsFormsFramework
             }
         }
 
-        public static void BindDataToSingleList(ComboBox lstUserStaff, DataTable dtUser)
+        public static void BindDataToSingleList(ComboBox lst, DataTable dt, string displaymember, string valuemember)
         {
-            lstUserStaff.DataSource = dtUser;
-            lstUserStaff.DisplayMember = "UserName";
-            lstUserStaff.ValueMember = "UserStaffId";
+            lst.DataSource = dt;
+            lst.DisplayMember = displaymember;
+            lst.ValueMember = valuemember;
         }
 
         public static void SetControlBinding(Control ctrl, BindingSource bindsource)
@@ -93,6 +93,16 @@ namespace CPUWindowsFormsFramework
                 }
             }
             return id;
+        }
+
+        public static int GetIdFromComboBoxSQLUtility(ComboBox lst)
+        {
+            int value = 0;
+            if (lst.SelectedValue != null && lst.SelectedValue is int)
+            {
+                value = (int)lst.SelectedValue;
+            }
+            return value;
         }
 
         public static int GetIdFromComboBox(ComboBox lst)
