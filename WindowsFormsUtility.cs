@@ -155,22 +155,6 @@ namespace CPUWindowsFormsFramework
             return exists;
         }
 
-        public static bool CheckCharacterIfNum(string text)
-        {
-            //int n = 0;
-            //bool b = int.TryParse(text, out n);
-            decimal d = 0;
-            bool bd = decimal.TryParse(text, out d);
-            return bd;
-        }
-
-        public static bool CheckCharacterIfDecimal(string text)
-        {
-            decimal d = 0;
-            bool b = decimal.TryParse(text, out d);
-            return b;
-        }
-
         public static void SetupNav(ToolStrip ts)
         {
             ts.Items.Clear();
